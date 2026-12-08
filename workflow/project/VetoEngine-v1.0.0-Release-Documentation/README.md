@@ -1,122 +1,68 @@
 VetoEngine
 
-<div align="center">VETOENGINE
+Minecraft Server Protection & Moderation Engine
 
-MINECRAFT SERVER PROTECTION ENGINE
+Intelligent Moderation · Automated Detection · Server Protection
 
-Intelligent Moderation. Automated Detection. Server Protection.
+VetoEngine is a newly released Minecraft plugin designed to provide automated moderation, chat protection, and intelligent message detection.
 
-A new-generation Minecraft moderation plugin built to help server administrators monitor, analyze, and protect their communities.
+This is the initial public release of the project.
 
-<br/>""Version" (https://img.shields.io/badge/VERSION-1.0.0-64748b?style=for-the-badge)" (https://github.com/)
-""Release" (https://img.shields.io/badge/RELEASE-INITIAL-2563eb?style=for-the-badge)" (https://github.com/)
-""Platform" (https://img.shields.io/badge/PLATFORM-PAPER-16a34a?style=for-the-badge)" (https://papermc.io/)
-""Test Score" (https://img.shields.io/badge/SELF--TEST-94%25-0891b2?style=for-the-badge)" (docs/TEST-REPORT.md)
+<p align="center">
+  <img src="https://img.shields.io/badge/Version-1.0.0-64748b?style=flat-square" alt="Version 1.0.0">
+  <img src="https://img.shields.io/badge/Release-Initial-blue?style=flat-square" alt="Initial Release">
+  <img src="https://img.shields.io/badge/Platform-Paper-green?style=flat-square" alt="Paper">
+  <img src="https://img.shields.io/badge/Test%20Score-94%25-0891b2?style=flat-square" alt="Test Score 94%">
+</p>---
 
-"Features" (#-features) · "Installation" (#-installation) · "Test Results" (#-test-results) · "Documentation" (#-documentation)
+Overview
 
-</div>---
+VetoEngine combines configurable moderation rules, wordlist-based detection, and an offline AI detection model to help server administrators manage chat moderation and monitor plugin activity.
 
-01 — Introduction
+Features
 
-VetoEngine is a newly released Minecraft server plugin focused on automated moderation, chat protection, and intelligent message detection.
+Feature| Description
+AI Detection| Offline AI model for message analysis.
+Smart Moderation| Automated message processing using configurable rules.
+Wordlist Engine| Wordlist-based content detection.
+Spam Protection| Configurable spam detection pipeline.
+Player Reports| Player report generation and storage.
+Self-Test Engine| Built-in functionality and stability checks.
 
-The engine combines configurable rule-based systems, extensive wordlists, and an offline AI detection model to provide server administrators with moderation tools.
+Compatibility
 
-This repository represents the first public release — v1.0.0.
-
-02 — Features
-
-<table>
-<tr>
-<td width="50%">AI Detection
-
-Locally loaded offline AI model for message analysis without requiring Cloud AI.
-
-</td>
-<td width="50%">Smart Moderation
-
-Automated message processing through configurable moderation rules.
-
-</td>
-</tr>
-<tr>
-<td width="50%">Wordlist Engine
-
-Large wordlist collection for identifying potentially inappropriate content.
-
-</td>
-<td width="50%">Spam Protection
-
-Configurable spam detection and message-processing pipeline.
-
-</td>
-</tr>
-<tr>
-<td width="50%">Player Reports
-
-Player report generation, storage, and retrieval.
-
-</td>
-<td width="50%">Self-Test Engine
-
-Built-in testing system for checking plugin functionality and stability.
-
-</td>
-</tr>
-</table>03 — System Compatibility
-
-Environment| Tested Configuration
+Component| Tested Version
 Server Software| Paper
-Minecraft Version| 1.21.8
-Java Runtime| Java 21
+Minecraft| 1.21.8
+Java| 21
 Operating System| Linux amd64
 
-«Compatibility with additional versions and server software has not yet been established by this release's test report.»
+Other Minecraft versions and server software have not yet been confirmed by this test report.
 
-04 — Installation
+Installation
 
-Step 1 — Download
+1. Download the VetoEngine ".jar" file from the repository's Releases section.
+2. Stop your Minecraft server.
+3. Place the JAR file inside the "plugins" directory.
+4. Start your server.
+5. Check the console and plugin logs.
 
-Download the VetoEngine ".jar" file from the repository's Releases section.
-
-Step 2 — Install
-
-Place the plugin JAR inside your Minecraft server's "plugins" directory.
-
-Step 3 — Start
-
-Start or restart your Minecraft server.
-
-Step 4 — Verify
-
-Check the server console and plugin logs to confirm successful initialization.
-
-05 — Test Results
+Self-Test Results
 
 The initial release completed its internal self-test with 105 successful checks out of 111.
 
-<div align="center">94%
+Overall Score: 94%
 
-INITIAL SELF-TEST SCORE
-
-"Passed" (https://img.shields.io/badge/PASSED-105-success?style=for-the-badge)
-"Failed" (https://img.shields.io/badge/FAILED-0-success?style=for-the-badge)
-"Warnings" (https://img.shields.io/badge/WARNINGS-0-blue?style=for-the-badge)
-"Skipped" (https://img.shields.io/badge/SKIPPED-6-yellow?style=for-the-badge)
-
-</div>Test Breakdown
-
-Test Category| Result
+Result| Count
 Passed| 105
 Failed| 0
 Warnings| 0
 Skipped| 6
-Total Checks| 111
+Total| 111
 
-Understanding the Skipped Tests
+Why Were 6 Tests Skipped?
 
-The six skipped checks were caused by disabled features or unavailable test conditions:
+The skipped tests were caused by disabled features or unavailable test conditions:
 
 1. Advertising filter was disabled.
 2. No online players were available for online lookup.
@@ -125,11 +71,9 @@ The six skipped checks were caused by disabled features or unavailable test cond
 5. Cloud AI integration was disabled.
 6. Cross-server integration was disabled.
 
-Important: Skipped checks are not failed checks. These features were not fully tested in the current configuration.
+Note: Skipped checks are not failed checks. These features were not fully tested in the current configuration.
 
-06 — Performance & Stability
-
-The internal test report recorded the following results:
+Performance & Stability
 
 Benchmark| Result
 Rule-engine benchmark| 3,200 messages
@@ -139,50 +83,43 @@ Stability test| 45 seconds
 Reported errors during soak test| 0
 Temporary storage test| 500,000 records
 
-The storage test verifies temporary record creation, saving, and loading. It does not represent 500,000 simultaneous online players.
+The storage test measures temporary record creation, saving, and loading. It does not represent 500,000 simultaneous online players.
 
-07 — Project Structure
+Project Structure
 
 VetoEngine/
-│
 ├── docs/
 │   └── TEST-REPORT.md
-│
 ├── reports/
 │   ├── report.txt
 │   └── latest.log
-│
 ├── screenshots/
-│
 ├── README.md
 └── LICENSE
 
-08 — Documentation
+Documentation
 
-Resource| Description
-"Detailed Test Report" (docs/TEST-REPORT.md)| Complete self-test results
-"Release Reports" (reports/)| Original reports and logs
-"GitHub Releases" (../../releases)| Available release downloads
-"GitHub Issues" (../../issues)| Bug reports and feedback
+- "Detailed Test Report" (docs/TEST-REPORT.md)
+- "Release Reports" (reports/)
+- "Download Releases" (../../releases)
+- "Report a Bug" (../../issues)
 
-09 — Release Information
+Project Status
 
-<div align="center">VetoEngine v1.0.0
+Version 1.0.0 — Initial Public Release
 
-<kbd>INITIAL PUBLIC RELEASE</kbd>
+VetoEngine is a newly released project. Development, testing, and improvements are ongoing.
 
-This is the first public release of VetoEngine.
+Features and compatibility may evolve in future releases.
 
-Development, testing, and improvements are ongoing. Features and compatibility may evolve in future releases.
+Bug reports, feedback, and suggestions are welcome through GitHub Issues.
 
-Feedback, bug reports, and suggestions are welcome through GitHub Issues.
+---
 
-<br/>---
+<div align="center">VETOENGINE
 
-VETOENGINE
+Minecraft Server Protection & Moderation Engine
 
-BUILT FOR MINECRAFT SERVER PROTECTION
-
-<sub>Version 1.0.0 · Initial Public Release · 2026</sub>
+"v1.0.0" · "Initial Public Release" · "2026"
 
 </div>
