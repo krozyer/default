@@ -11,7 +11,7 @@
 ![Wordlists](https://img.shields.io/badge/Wordlists-250%2B%20Files-orange?style=for-the-badge)
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.8.8%20→%2026.x-5b8731?style=for-the-badge)
 
-[![Download](https://img.shields.io/badge/⬇%20Download-VetoEngine%201.0.0-2ea44f?style=for-the-badge)](https://github.com/krozyer/default/workflow/project/VetoEngine/releases/VetoEngine-1.0.0.jar)
+<a href="https://github.com/krozyer/default/workflow/project/VetoEngine/releases/VetoEngine-1.0.0.jar"><img src="https://github.com/krozyer/default/raw/main/resources/kxmpqrvwzb.svg" alt="Download VetoEngine" width="400"></a>
 
 </div>
 
