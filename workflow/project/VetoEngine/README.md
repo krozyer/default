@@ -6,12 +6,14 @@
 
 **Local AI + 250+ wordlists + a full chat manager. One jar. Fully offline.**
 
-![Platform](https://img.shields.io/badge/Platform-Paper%20%7C%20Purpur%20%7C%20Spigot%20%7C%20Folia-D97757?style=for-the-badge)
-![Engine](https://img.shields.io/badge/Engine-Local%20AI%20%2B%20Rule%20Filter-2ea44f?style=for-the-badge)
-![Wordlists](https://img.shields.io/badge/Wordlists-250%2B%20Files-orange?style=for-the-badge)
-![Minecraft](https://img.shields.io/badge/Minecraft-1.8.8%20→%2026.x-5b8731?style=for-the-badge)
+![Platform](https://img.shields.io/badge/Platform-Paper%20%7C%20Purpur%20%7C%20Spigot%20%7C%20Folia-1f6feb?style=for-the-badge)
+![Engine](https://img.shields.io/badge/Engine-Local%20AI%20%2B%20Rule%20Filter-1f6feb?style=for-the-badge)
+![Wordlists](https://img.shields.io/badge/Wordlists-250%2B%20Files-1f6feb?style=for-the-badge)
+![Minecraft](https://img.shields.io/badge/Minecraft-1.8.8%20→%2026.x-1f6feb?style=for-the-badge)
 
-<a href="https://github.com/krozyer/default/workflow/project/VetoEngine/releases/VetoEngine-1.0.0.jar"><img src="https://github.com/krozyer/default/raw/main/resources/kxmpqrvwzb.svg" alt="Download VetoEngine" width="400"></a>
+<br>
+
+<a href="https://github.com/krozyer/default/raw/main/workflow/project/VetoEngine/releases/VetoEngine-1.0.0.jar"><img src="https://github.com/krozyer/default/raw/main/resources/kxmpqrvwzb.svg" alt="Download VetoEngine" width="400"></a>
 
 </div>
 
