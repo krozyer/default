@@ -9,7 +9,42 @@
 
 **Internal Self-Test · v1.0.0 · Build `VE-1.0.0-KROZYER-2026`**
 
+*Fully local chat moderation, checked from the inside.*
+
 </div>
+
+---
+
+## Short version
+
+I ran VetoEngine's built-in self-test on a real Paper server. **105 of 111 checks passed, none failed.** The other 6 were skipped because the feature they cover was switched off or there was nothing to test yet (no players online, for example). Details are below, and you can run the same test yourself in a minute.
+
+---
+
+## Run the test yourself
+
+You don't have to take my word for any of this. The self-test is built into the plugin, so you can run it on your own server whenever you like.
+
+```
+/veto test
+```
+
+- **Where to run it:** in-game, or straight from the **server console**. Both work.
+- **How long it takes:** a short while. It runs a lot of checks, and the progress shows up in the chat or console message as it goes, so you can see it working.
+- **Who can run it:** the same people who can use `/veto`, which means the `vetoengine.admin` permission (operators have it by default).
+
+### Where the report is saved
+
+Every run saves its own report on the server. Open your server files and go to:
+
+```
+plugins/
+└── VetoEngine/
+    └── test_report/
+        └── (your latest test is in here)
+```
+
+Open the `test_report` folder and you'll find the most recent test inside. Your numbers may look different from mine, because speed depends on your hardware and your config.
 
 ---
 
@@ -19,9 +54,9 @@
 |:------:|:------:|:--------:|:-------:|:-----:|
 | **105** | **0** | **0** | **6** | **111** |
 
-> Skipped checks failed nahi hue. Optional features disabled the ya test condition available nahi thi.
+> Skipped checks did not fail. Either the optional feature was disabled or the test condition was not available.
 
-## Environment
+## Test environment
 
 | | |
 |---|---|
@@ -32,9 +67,9 @@
 
 ---
 
-## Results by Module
+## Results by module
 
-| Module | Result | Details |
+| Module | Result | What was checked |
 |---|:---:|---|
 | Detection Engine | PASS | 17/17 probes, 20/20 AI scoring tests |
 | Moderation & Chat | PASS | Fake-player tests, spam guard (temp config), chat module |
@@ -48,6 +83,8 @@
 ---
 
 ## Details
+
+Click a section to open it.
 
 <details>
 <summary><b>Detection Engine</b></summary>
@@ -79,7 +116,7 @@
 | Chat module | PASS |
 | Advertising filter | SKIPPED |
 
-Spam protection active config me disabled tha, isliye temporary config se test hua.
+Spam protection was turned off in the active config, so the test used a temporary config instead.
 
 </details>
 
@@ -96,12 +133,12 @@ Spam protection active config me disabled tha, isliye temporary config se test h
 | Cloud AI | Disabled |
 | Cross-server | Disabled |
 
-Disabled integrations fully test nahi hue.
+Integrations that were turned off were not fully tested.
 
 </details>
 
 <details>
-<summary><b>Performance Benchmark</b></summary>
+<summary><b>Performance benchmark</b></summary>
 
 <br>
 
@@ -114,7 +151,7 @@ Disabled integrations fully test nahi hue.
 </details>
 
 <details>
-<summary><b>Input & Stability</b></summary>
+<summary><b>Input & stability</b></summary>
 
 <br>
 
@@ -131,33 +168,35 @@ Disabled integrations fully test nahi hue.
 </details>
 
 <details>
-<summary><b>Storage Capacity (note)</b></summary>
+<summary><b>Storage capacity (note)</b></summary>
 
 <br>
 
-500,000 player records ka temporary storage test pass hua. Yeh sirf storage handling naapta hai, **500,000 simultaneous online players ka support nahi dikhata.**
+The temporary storage test with 500,000 player records passed. Keep in mind that this only measures how well the storage handles that many records. It does **not** mean the plugin supports 500,000 players online at the same time.
 
 </details>
 
 ---
 
-## Skipped Checks (6)
+## Skipped checks (6)
 
-| # | Test | Reason |
+| # | Test | Why it was skipped |
 |:-:|---|---|
-| 1 | Advertising filter | Disabled / invalid pattern config |
-| 2 | Online player lookup | No players online |
-| 3 | Offline player lookup | No stored player records |
+| 1 | Advertising filter | Disabled, or invalid pattern in the config |
+| 2 | Online player lookup | No players were online |
+| 3 | Offline player lookup | No stored player records yet |
 | 4 | Discord webhook | Integration disabled |
 | 5 | Cloud AI | Disabled |
 | 6 | Cross-server | Integration disabled |
 
+If you turn these features on, `/veto test` will check them too.
+
 ---
 
-## Final Result
+## Final result
 
 **SELF-TEST RESULT: PASS** — 105 passed · 0 failed · 0 warnings · 6 skipped · **94%**
 
-Optional integrations aur config-dependent features par aage testing baaki hai. Results dusre server config aur hardware par alag ho sakte hain.
+The optional integrations and config-dependent features still need more testing. Results can also be different on other server setups and hardware, so it's worth running `/veto test` on your own server.
 
 <div align="center"><sub>VetoEngine 1.0.0 · Internal Self-Test · Paper 1.21.8</sub></div>
