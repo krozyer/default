@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Login Page</title>
+  <style>
+    body { background-color: #0f172a; color: #f8fafc; font-family: sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 16px; box-sizing: border-box; }
+    .card { background: #1e293b; padding: 1.75rem; border-radius: 12px; width: 100%; max-width: 330px; box-sizing: border-box; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); }
+    h2 { margin-top: 0; }
+    input { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #334155; border-radius: 6px; background: #0f172a; color: #fff; box-sizing: border-box; }
+    button { width: 100%; padding: 10px; border: none; border-radius: 999px; background: linear-gradient(90deg, #3b82f6, #8b5cf6); color: white; font-weight: bold; cursor: pointer; margin-top: 10px; }
+    .divider { display: flex; align-items: center; gap: 10px; margin: 16px 0; color: #94a3b8; font-size: 0.8rem; }
+    .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: #334155; }
+    .google-wrap { display: flex; justify-content: center; margin-bottom: 10px; }
+    .gmail-btn { background: transparent; border: 1px solid #475569; color: #e2e8f0; font-weight: 500; }
+    .gmail-btn:hover { background: #334155; }
+    #msg { margin-top: 15px; text-align: center; font-size: 0.9rem; word-break: break-word; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit">Sign In</button>
+    </form>
+
+    <div class="divider">OR</div>
+
+    <div class="google-wrap">
+      <div id="googleSignInBtn"></div>
+    </div>
+    <button type="button" id="gmailBtn" class="gmail-btn">Connect Gmail (Test Scope)</button>
+
+    <p id="msg"></p>
+  </div>
+
+  <script>
+    const CLIENT_ID = '929415774330-49j2ko0ncrrbd5mal1jinpffm78t0d93.apps.googleusercontent.com';
+    const msg = document.getElementById('msg');
+    let tokenClient = null;
+
+    // 1. Local form test
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const user = document.getElementById('username').value;
+      const pass = document.getElementById('password').value;
+
+      if (user === 'admin' && pass === 'hello') {
+        msg.style.color = '#4ade80';
+        msg.textContent = 'Login successful!';
+      } else {
+        msg.style.color = '#f87171';
+        msg.textContent = 'Invalid username or password.';
+      }
+    });
+
+    // Decode Google ID Token payload (for UI display only)
+    function decodeJwt(token) {
+      const base64Url = token.split('.')[1];
+      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+      const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4);
+      const jsonPayload = decodeURIComponent(
+        atob(padded)
+          .split('')
+          .map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+          .join('')
+      );
+      return JSON.parse(jsonPayload);
+    }
+
+    function handleCredentialResponse(response) {
+      try {
+        const profile = decodeJwt(response.credential);
+        msg.style.color = '#4ade80';
+        msg.textContent = `Signed in as ${profile.name} (${profile.email})`;
+      } catch (err) {
+        msg.style.color = '#f87171';
+        msg.textContent = 'Could not read Google profile.';
+      }
+    }
+
+    async function fetchLatestGmail(accessToken) {
+      try {
+        const listRes = await fetch(
+          'https://gmail.googleapis.com/gmail/v1/users/me/messages?maxResults=1',
+          { headers: { Authorization: 'Bearer ' + accessToken } }
+        );
+        const listData = await listRes.json();
+        if (!listRes.ok) {
+          msg.style.color = '#f87171';
+          msg.textContent = 'API Error: ' + (listData.error?.message || listRes.status);
+          return;
+        }
+        if (listData.messages && listData.messages.length > 0) {
+          const msgId = listData.messages[0].id;
+          const detailRes = await fetch(
+            `https://gmail.googleapis.com/gmail/v1/users/me/messages/${msgId}?format=metadata&metadataHeaders=Subject`,
+            { headers: { Authorization: 'Bearer ' + accessToken } }
+          );
+          const detail = await detailRes.json();
+          const subjectHeader = (detail.payload?.headers || []).find(h => h.name === 'Subject');
+          msg.style.color = '#4ade80';
+          msg.textContent = 'Latest email: ' + (subjectHeader ? subjectHeader.value : '(No Subject)');
+        } else {
+          msg.style.color = '#4ade80';
+          msg.textContent = 'Gmail connected (no messages found).';
+        }
+      } catch (err) {
+        msg.style.color = '#f87171';
+        msg.textContent = 'Fetch failed: ' + err.message;
+      }
+    }
+
+    function initGoogle() {
+      // Standard Sign in with Google button (ID token)
+      google.accounts.id.initialize({
+        client_id: CLIENT_ID,
+        callback: handleCredentialResponse
+      });
+      google.accounts.id.renderButton(
+        document.getElementById('googleSignInBtn'),
+        { theme: 'filled_black', size: 'large', shape: 'pill', text: 'signin_with', width: 260 }
+      );
+
+      // OAuth 2.0 Token Client (no Client Secret needed for browser test)
+      tokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: CLIENT_ID,
+        scope: 'openid email profile https://www.googleapis.com/auth/gmail.readonly',
+        callback: (tokenResponse) => {
+          if (tokenResponse.error) {
+            msg.style.color = '#f87171';
+            msg.textContent = 'OAuth Error: ' + tokenResponse.error;
+            return;
+          }
+          msg.style.color = '#4ade80';
+          msg.textContent = 'Gmail scope connected! Fetching latest email...';
+          fetchLatestGmail(tokenResponse.access_token);
+        }
+      });
+    }
+
+    document.getElementById('gmailBtn').addEventListener('click', () => {
+      if (!tokenClient) {
+        msg.style.color = '#f87171';
+        msg.textContent = 'Google script abhi load nahi hua. Localhost/HTTPS se kholo aur internet check karo.';
+        return;
+      }
+      tokenClient.requestAccessToken();
+    });
+  </script>
+  <script src="https://accounts.google.com/gsi/client" async defer onload="initGoogle()"></script>
+</body>
+</html>
