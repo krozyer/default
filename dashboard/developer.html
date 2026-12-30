@@ -443,7 +443,7 @@ const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE
 
 (function(){
   const logoutBtn = document.getElementById('logoutBtn');
-  const leave = () => location.replace('index.html');
+  const leave = () => location.replace('dev');
   if (!db) return leave();
 
   function check(){
