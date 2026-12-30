@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Ad City — Rewards</title>
+<title>Ad City — Login</title>
 <meta name="description" content="Claim 800 free Ad City tokens before 8 January 2027.">
 <meta property="og:title" content="Ad City — 800 Token Reward">
 <meta property="og:description" content="Claim 800 free Ad City tokens before 8 January 2027.">
@@ -298,203 +298,26 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none;}
   </form>
 </div>
 
-<div class="wrap" inert>
-
-  <div class="hero">
-    <div class="top">
-      <div class="brand"><div class="mark">AC</div><div class="name">AD CITY</div></div>
-      <button type="button" class="logout" id="logoutBtn">Logout</button>
-    </div>
-    <h1>800<br>token<br>reward</h1>
-    <p>Enter your code below to claim 800 free tokens. Last date: 8 January 2027.</p>
-  </div>
-
-  <div class="section">
-    <svg class="seam" viewBox="0 0 100 100" preserveAspectRatio="none">
-      <polygon points="73,0 100,0 100,100 40,100" fill="#FFAF00"/>
-    </svg>
-    <div class="card yellow timer">
-      <div class="drop" id="countdown">
-        <div class="box"><b id="cd-d">00</b><small>DAYS</small></div>
-        <div class="box"><b id="cd-h">00</b><small>HRS</small></div>
-        <div class="box"><b id="cd-m">00</b><small>MIN</small></div>
-        <div class="box"><b id="cd-s">00</b><small>SEC</small></div>
-      </div>
-    </div>
-    <div class="card yellow">
-      <h2>Redeem Code</h2>
-      <div class="redeem-row">
-        <input type="text" id="code" placeholder="Enter your code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" aria-label="Enter your code">
-        <button class="claim" id="claimBtn">Claim</button>
-      </div>
-      <div class="msg" id="msg" role="status"></div>
-    </div>
-  </div>
-
-  <footer><b>Ad City</b> event ends on 8 January 2027.</footer>
-</div>
-
 <script>
-(function(){
-  const hero = document.querySelector('.hero');
-  const section = document.querySelector('.section');
-  const shape = document.querySelector('.seam polygon');
-  function joinBrown(){
-    const ratio = section.offsetHeight / hero.offsetHeight;
-    const top = 81.53, bottom = top - 14.545 * ratio;
-    shape.setAttribute('points', top+',0 100,0 100,100 '+bottom+',100');
-  }
-  joinBrown();
-  window.addEventListener('resize', joinBrown);
-  window.addEventListener('load', joinBrown);
-  if (document.fonts) document.fonts.ready.then(joinBrown);
-
-  const eventEnd = new Date('2027-01-08T23:59:59+05:30');
-  const pad = n => String(n).padStart(2,'0');
-
-  function tick(){
-    const ms = Math.max(0, eventEnd - Date.now());
-    document.getElementById('cd-d').textContent = pad(Math.floor(ms/86400000));
-    const h = Math.floor((ms%86400000)/3600000);
-    const m = Math.floor((ms%3600000)/60000);
-    const s = Math.floor((ms%60000)/1000);
-    document.getElementById('cd-h').textContent = pad(h);
-    document.getElementById('cd-m').textContent = pad(m);
-    document.getElementById('cd-s').textContent = pad(s);
-  }
-  tick();
-  setInterval(tick, 1000);
-
-  const btn = document.getElementById('claimBtn');
-  const input = document.getElementById('code');
-  const msg = document.getElementById('msg');
-  const replies = {
-    ok: 'Claimed! Reward will show up in-game next login.',
-    already: 'You have already claimed this reward.',
-    invalid: 'That code isn’t valid or has expired.',
-    full: 'This code has reached its limit.',
-    login: 'Please log in again.'
-  };
-  function show(text, ok){
-    msg.textContent = text;
-    msg.className = ok ? 'msg ok' : 'msg err';
-  }
-  btn.addEventListener('click', async function(){
-    if (btn.disabled) return;
-    const code = input.value.trim().toUpperCase();
-    if (Date.now() > eventEnd) return show('This event has ended.');
-    if (!code) return show('Enter a code first.');
-    if (!db) return show('Connection failed. Reload and try again.');
-    btn.disabled = true;
-    show('Checking…', true);
-    try {
-      const r = await db.rpc('adcity_claim', { p_code: code });
-      if (r.error) show('Could not claim right now. Try again.');
-      else show(replies[r.data] || 'Could not claim right now. Try again.', r.data === 'ok');
-    } catch (err) {
-      show('Network error. Try again.');
-    }
-    btn.disabled = false;
-  });
-  input.addEventListener('keydown', function(e){
-    if(e.key === 'Enter') btn.click();
-  });
-})();
-
 const SUPABASE_URL = 'https://ibolwtwdgyhuynnblnab.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_M4jTZLXloyg9dw3NU39TZQ_GhREm8KI';
 const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
 (function(){
-  const login = document.getElementById('login');
   const wrap = document.querySelector('.wrap');
-  const msg = document.getElementById('loginMsg');
-  const google = document.getElementById('backupBtn');
-  const logoutBtn = document.getElementById('logoutBtn');
-
-  function setLoading(on){
-    google.classList.toggle('loading', on);
-    google.disabled = on;
-  }
-  function unlock(session){
-    if (!session) return;
-    login.hidden = true;
-    wrap.inert = false;
-  }
-
-  if (!db) {
-    msg.textContent = 'Login load nahi hua. Internet check karke reload karo.';
-    google.disabled = true;
-    return;
-  }
-
-  const back = new URLSearchParams(location.search || location.hash.slice(1));
-  if (back.get('error_description')) msg.textContent = back.get('error_description');
-
-  db.auth.getSession().then(r => unlock(r.data.session));
-  db.auth.onAuthStateChange((event, session) => unlock(session));
-
-  google.addEventListener('click', async function(){
-    setLoading(true);
-    msg.textContent = '';
-    try {
-      const r = await db.auth.signInWithOAuth({
-        provider: 'google',
-        options: { redirectTo: location.origin + location.pathname }
-      });
-      if (r.error) {
-        msg.textContent = r.error.message;
-        setLoading(false);
-      }
-    } catch (err) {
-      msg.textContent = 'Kuch galat ho gaya. Dobara try karo.';
-      setLoading(false);
-    }
-  });
-  window.addEventListener('pageshow', () => setLoading(false));
-
-  logoutBtn.addEventListener('click', async function(){
-    logoutBtn.disabled = true;
-    logoutBtn.textContent = 'Logging out…';
-    const r = await db.auth.signOut({ scope: 'local' });
-    if (r.error) {
-      logoutBtn.disabled = false;
-      logoutBtn.textContent = 'Retry logout';
-      return;
-    }
-    location.reload();
-  });
-})();
-</script>
-<script>
-(function(){
-  const b = document.getElementById('logoutBtn');
-  b.addEventListener('pointerdown', e => {
-    const r = b.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - .5;
-    const y = (e.clientY - r.top) / r.height - .5;
-    b.style.setProperty('--ry', (x < 0 ? -28 : 28) + 'deg');
-    b.style.setProperty('--rx', (y < 0 ? 35 : -35) + 'deg');
-  });
-  b.addEventListener('click', () => b.classList.add('tilt'));
-  b.addEventListener('animationend', () => b.classList.remove('tilt'));
-})();
-</script>
-<script>
-(function(){
-  const wrap = document.querySelector('.wrap');
+  const none = document.createElement('input');
   const form = document.querySelector('.login form');
-  const code = document.getElementById('code');
+  const code = document.getElementById('code') || none;
 
   function fit(){
     const cs = getComputedStyle(document.body);
     const vw = document.documentElement.clientWidth;
     const vh = window.innerHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-    if (document.activeElement !== code) {
+    if (wrap && document.activeElement !== code) {
       const s = Math.min(vw / wrap.offsetWidth, vh / wrap.offsetHeight);
       wrap.style.transform = 'translateX(-50%) scale(' + s + ')';
     }
-    if (form.offsetHeight) {
+    if (form && form.offsetHeight) {
       const f = Math.min((vw - 32) / form.offsetWidth, (window.innerHeight - 32) / form.offsetHeight);
       form.style.transform = 'translate(-50%,-50%) scale(' + f + ')';
     }
@@ -513,8 +336,8 @@ const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE
   if (document.fonts) document.fonts.ready.then(fit);
   if (window.ResizeObserver) {
     const ro = new ResizeObserver(fit);
-    ro.observe(wrap);
-    ro.observe(form);
+    if (wrap) ro.observe(wrap);
+    if (form) ro.observe(form);
   }
   if (window.visualViewport) window.visualViewport.addEventListener('resize', keyboardShift);
   code.addEventListener('blur', () => { wrap.style.marginTop = ''; setTimeout(fit, 300); });
@@ -540,6 +363,51 @@ const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE
     else if (k === ' ' && e.target.tagName !== 'BUTTON' && !inBox(e)) e.preventDefault();
   });
   window.addEventListener('scroll', () => window.scrollTo(0, 0));
+})();
+</script>
+<script>
+(function(){
+  const msg = document.getElementById('loginMsg');
+  const google = document.getElementById('backupBtn');
+
+  function setLoading(on){
+    google.classList.toggle('loading', on);
+    google.disabled = on;
+  }
+  function enter(session){
+    if (session) location.replace('rewards.html');
+  }
+
+  if (!db) {
+    msg.textContent = 'Login load nahi hua. Internet check karke reload karo.';
+    google.disabled = true;
+    return;
+  }
+
+  const back = new URLSearchParams(location.search || location.hash.slice(1));
+  if (back.get('error_description')) msg.textContent = back.get('error_description');
+
+  db.auth.getSession().then(r => enter(r.data.session));
+  db.auth.onAuthStateChange((event, session) => enter(session));
+
+  google.addEventListener('click', async function(){
+    setLoading(true);
+    msg.textContent = '';
+    try {
+      const r = await db.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: location.origin + location.pathname }
+      });
+      if (r.error) {
+        msg.textContent = r.error.message;
+        setLoading(false);
+      }
+    } catch (err) {
+      msg.textContent = 'Kuch galat ho gaya. Dobara try karo.';
+      setLoading(false);
+    }
+  });
+  window.addEventListener('pageshow', () => setLoading(false));
 })();
 </script>
 </body>
