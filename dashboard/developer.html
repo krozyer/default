@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ad City — Rewards</title>
+<meta name="description" content="Claim 800 free Ad City tokens before 8 January 2027.">
+<meta property="og:title" content="Ad City — 800 Token Reward">
+<meta property="og:description" content="Claim 800 free Ad City tokens before 8 January 2027.">
+<meta name="theme-color" content="#FFD500">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23FFD500'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='900' font-size='15' text-anchor='middle' fill='%237A3B00'%3EAC%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow:#FFD500;
+  --yellow-deep:#FF9500;
+  --dark:#7A3B00;
+  --bg:#FFFFFF;
+  --panel:#8C4B0D;
+  --panel-2:#9C561A;
+  --text:#FFFFFF;
+  --muted:#F1DCC0;
+  color-scheme: light;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{
+  background:var(--bg);
+  color:#5A3200;
+  font-family:'Rubik',sans-serif;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  overflow-x:hidden;
+}
+.wrap{max-width:460px;margin:0 auto;padding:0 0 60px;}
+
+.hero{
+  position:relative;
+  background:#FFAF00;
+  margin:0;
+  padding:26px 22px 30px;
+  overflow:hidden;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  top:-60%; left:-20%;
+  width:160%; height:220%;
+  background:var(--yellow);
+  clip-path: polygon(0 0, 78% 0, 58% 100%, 0% 100%);
+  z-index:0;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  top:-60%; left:50%;
+  width:60%; height:220%;
+  background:var(--yellow-deep);
+  clip-path: polygon(0 0, 30% 0, 10% 100%, 0% 100%);
+  opacity:0.6;
+  z-index:0;
+}
+.hero .top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;}
+.brand{display:flex;align-items:center;gap:8px;}
+.brand .mark{width:30px;height:30px;background:var(--text);display:flex;align-items:center;justify-content:center;font-family:'Anton',sans-serif;font-size:15px;color:var(--dark);transform:skewX(-6deg);}
+.brand .name{font-family:'Anton',sans-serif;font-size:15px;letter-spacing:1px;color:var(--text);}
+
+.hero h1{
+  position:relative;z-index:2;
+  font-family:'Anton',sans-serif;
+  font-size:46px;line-height:0.95;
+  color:var(--text);
+  margin-top:18px;
+  text-transform:uppercase;
+}
+.hero p{position:relative;z-index:2;font-size:13.5px;color:var(--text);opacity:0.9;max-width:230px;margin-top:8px;}
+
+.drop{position:relative;z-index:2;margin-top:20px;display:flex;gap:10px;}
+.drop .box{background:#FFFFFF;border:none;border-radius:8px;padding:8px 0;width:58px;text-align:center;}
+.drop .box b{display:block;font-family:'Anton',sans-serif;font-size:22px;color:#FFAF00;line-height:1;}
+.drop .box small{font-size:9px;color:#FFAF00;letter-spacing:1px;}
+
+.section{padding:16px 20px 0;position:relative;display:flow-root;}
+.seam{position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;}
+.card{background:var(--panel);border-radius:14px;padding:18px;margin-bottom:16px;}
+.card h2{font-family:'Anton',sans-serif;font-size:18px;letter-spacing:0.5px;margin-bottom:12px;text-transform:uppercase;color:var(--text);}
+
+.redeem-row{display:flex;gap:8px;}
+input[type=text]{
+  flex:1;min-width:0;background:var(--panel-2);border:1px solid rgba(255,255,255,0.25);
+  color:var(--text);border-radius:9px;padding:13px 14px;font-size:15px;
+  font-family:'Rubik',sans-serif;
+}
+input[type=text]:focus{outline:2px solid var(--yellow);outline-offset:1px;}
+input[type=text]::placeholder{color:var(--muted);}
+button.claim{
+  background:var(--yellow);color:var(--dark);border:none;border-radius:9px;
+  padding:0 20px;font-family:'Anton',sans-serif;font-size:15px;letter-spacing:0.5px;
+  cursor:pointer;text-transform:uppercase;
+}
+button.claim:active{transform:translateY(1px);}
+.msg{margin-top:10px;font-size:13px;min-height:16px;font-weight:500;}
+.msg.ok{color:var(--yellow);}
+.msg.err{color:#FFD9CC;}
+
+.card.yellow{background:var(--yellow);}
+.card.yellow h2{color:var(--text);}
+.card.yellow input[type=text]{background:#FFFFFF;border:none;outline:none;color:var(--dark);}
+.card.yellow input[type=text]:focus{outline:none;border:none;}
+.card.yellow input[type=text]::placeholder{color:#B5A98C;}
+.card.yellow button.claim{background:var(--dark);color:var(--text);}
+.card.yellow .msg.ok{color:var(--text);}
+.card.yellow .msg.err{color:#5A1A0E;}
+
+footer{text-align:center;font-size:12px;color:#A87B4A;margin-top:8px;padding:0 20px;}
+footer b{color:var(--dark);}
+
+.login{
+  position:fixed;
+  inset:0;
+  z-index:10;
+  overflow-y:auto;
+  display:flex;
+  padding:24px;
+  background:#FFFFFF;
+}
+.login[hidden]{display:none;}
+
+.login form{
+  margin:auto;
+  width:100%;
+  max-width:360px;
+  background:#FFFFFF;
+  border-radius:16px;
+  padding:32px 24px 28px;
+  box-shadow:0 8px 30px rgba(0,0,0,0.08);
+  border:1px solid #f0f0f0;
+}
+
+.login h2{
+  font-family:'Anton',sans-serif;
+  font-size:32px;
+  color:var(--dark);
+  text-transform:uppercase;
+  margin-bottom:8px;
+  text-align:center;
+}
+
+.login .subtitle{
+  text-align:center;
+  font-size:14px;
+  color:#8A6A40;
+  margin-bottom:28px;
+}
+
+.login p#loginMsg{
+  margin-top:14px;
+  min-height:18px;
+  font-size:13px;
+  font-weight:500;
+  color:#c0392b;
+  text-align:center;
+}
+
+#backupBtn{
+  background:#FFFFFF;
+  color:#3C4043;
+  border-radius:999px;
+  font-family:'Rubik',sans-serif;
+  font-weight:500;
+  text-transform:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:13px 16px;
+  border:1px solid #dadce0;
+  outline:none;
+  box-shadow:0 1px 2px rgba(0,0,0,0.05);
+  font-size:15px;
+  line-height:1.2;
+  width:100%;
+  cursor:pointer;
+  transition: background 0.15s, opacity 0.15s;
+}
+#backupBtn:hover{background:#f8f9fa;}
+#backupBtn:active{background:#f1f3f4;}
+#backupBtn:disabled{
+  opacity:0.75;
+  cursor:not-allowed;
+}
+#backupBtn .g-logo{
+  width:20px;
+  height:20px;
+  flex-shrink:0;
+  display:block;
+}
+
+#backupBtn .spinner{
+  width:18px;
+  height:18px;
+  border:2.5px solid #dadce0;
+  border-top-color:#4285F4;
+  border-radius:50%;
+  animation: spin 0.7s linear infinite;
+  display:none;
+  flex-shrink:0;
+}
+#backupBtn.loading .spinner{display:block;}
+#backupBtn.loading .g-logo{display:none;}
+
+@keyframes spin{
+  to{transform:rotate(360deg);}
+}
+
+.gwrap{position:relative;overflow:hidden;border-radius:999px;margin-bottom:20px;}
+
+.legal{
+  font-size:12px;
+  line-height:1.55;
+  color:#7A5C3A;
+  text-align:center;
+  margin-top:4px;
+}
+.legal a{
+  color:var(--dark);
+  text-decoration:underline;
+  font-weight:500;
+}
+.legal a:hover{color:#5A3200;}
+.hero .top .logout{flex:none;align-self:flex-start;width:92px;height:36px;margin:-14px 4px 0 0;padding:0;border:0;outline:0;background:#FFAF00;color:#FFFFFF;font:italic 700 13px 'Rubik',sans-serif;cursor:pointer;clip-path:polygon(12% 0,100% 4%,88% 100%,0 94%);}
+.hero .top .logout::after{content:"";display:inline-block;width:15px;height:15px;margin-left:6px;vertical-align:-3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9'/%3E%3C/svg%3E") center/contain no-repeat;}
+.hero .top .logout:focus-visible{text-decoration:underline;}
+.hero .top .logout{--rx:18deg;--ry:28deg;transition:transform .15s ease;}
+.hero .top .logout:active{transform:perspective(220px) rotateX(var(--rx)) rotateY(var(--ry)) scale(.95);}
+.hero .top .logout.tilt{animation:tilt3d .35s ease;}
+@keyframes tilt3d{0%,100%{transform:perspective(220px) rotateX(0) rotateY(0);}45%{transform:perspective(220px) rotateX(var(--rx)) rotateY(var(--ry)) scale(.95);}}
+.hero .top .logout:disabled{opacity:.6;cursor:default;}
+#backupBtn,#backupBtn:hover,#backupBtn:focus,#backupBtn:active{border:none;outline:none;box-shadow:none;}
+#backupBtn{background:#F1F3F4;}
+#backupBtn:hover,#backupBtn:focus-visible{background:#E8EAED;}
+#claimBtn{background:#FFAF00;color:#FFFFFF;}
+.login form{background:#FFFFFF;border-color:#f0f0f0;}
+.login h2,.login .subtitle,.login .legal,.login .legal a,.login .legal a:hover{color:#000000;}
+.login p#loginMsg{color:#000000;}
+#backupBtn,#backupBtn:hover,#backupBtn:focus-visible{background:#F1F3F4;}
+.card.timer .drop{margin-top:0;}
+.card.timer .drop .box{flex:1;width:auto;background:#FFC400;padding:12px 0;}
+.card.timer .drop .box b{color:#FFFFFF;font-size:28px;}
+.card.timer .drop .box small{color:#FFFFFF;font-weight:700;}
+.card.timer{width:79%;padding:12px;}
+.card.timer .drop{gap:6px;}
+.card.timer .drop .box{min-width:0;}
+.card.timer .drop .box b{font-size:25px;}
+.card.timer{width:79%;padding:14px 22px 14px 14px;border-radius:0;clip-path:polygon(0 0,100% 4%,calc(100% - 14px) 100%,0 94%);}
+.card.timer .drop .box{padding:12px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;}
+.card.timer .drop .box b{font-size:23px;}
+html,body{overflow:hidden;overscroll-behavior:none;}
+*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none;-webkit-user-drag:none;}
+button,a{touch-action:manipulation;}
+#code{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;touch-action:manipulation;}
+#code::selection{background:#FFD500;color:#3D1F00;}
+::selection{background:transparent;}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none;}
+.wrap{position:fixed;left:50%;top:env(safe-area-inset-top,0px);width:100%;max-width:460px;padding-bottom:12px;transform-origin:top center;transform:translateX(-50%);}
+.login{overflow:hidden;padding:0;}
+.login form{position:absolute;left:50%;top:50%;margin:0;width:calc(100% - 32px);transform:translate(-50%,-50%);}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body style="visibility:hidden">
+<div class="wrap">
+
+  <div class="hero">
+    <div class="top">
+      <div class="brand"><div class="mark">AC</div><div class="name">AD CITY</div></div>
+      <button type="button" class="logout" id="logoutBtn">Logout</button>
+    </div>
+    <h1>800<br>token<br>reward</h1>
+    <p>Enter your code below to claim 800 free tokens. Last date: 8 January 2027.</p>
+  </div>
+
+  <div class="section">
+    <svg class="seam" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <polygon points="73,0 100,0 100,100 40,100" fill="#FFAF00"/>
+    </svg>
+    <div class="card yellow timer">
+      <div class="drop" id="countdown">
+        <div class="box"><b id="cd-d">00</b><small>DAYS</small></div>
+        <div class="box"><b id="cd-h">00</b><small>HRS</small></div>
+        <div class="box"><b id="cd-m">00</b><small>MIN</small></div>
+        <div class="box"><b id="cd-s">00</b><small>SEC</small></div>
+      </div>
+    </div>
+    <div class="card yellow">
+      <h2>Redeem Code</h2>
+      <div class="redeem-row">
+        <input type="text" id="code" placeholder="Enter your code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" aria-label="Enter your code">
+        <button class="claim" id="claimBtn">Claim</button>
+      </div>
+      <div class="msg" id="msg" role="status"></div>
+    </div>
+  </div>
+
+  <footer><b>Ad City</b> event ends on 8 January 2027.</footer>
+</div>
+
+<script>
+const SUPABASE_URL = 'https://ibolwtwdgyhuynnblnab.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_M4jTZLXloyg9dw3NU39TZQ_GhREm8KI';
+const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+(function(){
+  const wrap = document.querySelector('.wrap');
+  const none = document.createElement('input');
+  const form = document.querySelector('.login form');
+  const code = document.getElementById('code') || none;
+
+  function fit(){
+    const cs = getComputedStyle(document.body);
+    const vw = document.documentElement.clientWidth;
+    const vh = window.innerHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    if (wrap && document.activeElement !== code) {
+      const s = Math.min(vw / wrap.offsetWidth, vh / wrap.offsetHeight);
+      wrap.style.transform = 'translateX(-50%) scale(' + s + ')';
+    }
+    if (form && form.offsetHeight) {
+      const f = Math.min((vw - 32) / form.offsetWidth, (window.innerHeight - 32) / form.offsetHeight);
+      form.style.transform = 'translate(-50%,-50%) scale(' + f + ')';
+    }
+  }
+
+  function keyboardShift(){
+    if (document.activeElement !== code || !window.visualViewport) return;
+    wrap.style.marginTop = '0px';
+    const over = code.getBoundingClientRect().bottom + 16 - window.visualViewport.height;
+    if (over > 0) wrap.style.marginTop = -over + 'px';
+  }
+
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+  if (document.fonts) document.fonts.ready.then(fit);
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver(fit);
+    if (wrap) ro.observe(wrap);
+    if (form) ro.observe(form);
+  }
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', keyboardShift);
+  code.addEventListener('blur', () => { wrap.style.marginTop = ''; setTimeout(fit, 300); });
+
+  const inBox = e => e.target === code;
+  const stop = e => e.preventDefault();
+  const stopOutsideBox = e => { if (!inBox(e)) e.preventDefault(); };
+
+  document.addEventListener('wheel', stop, { passive: false });
+  document.addEventListener('touchmove', e => {
+    if (e.touches.length > 1 || !inBox(e)) e.preventDefault();
+  }, { passive: false });
+  ['gesturestart','gesturechange','gestureend','dblclick'].forEach(n => document.addEventListener(n, stopOutsideBox, { passive: false }));
+  ['copy','cut','contextmenu','selectstart','dragstart'].forEach(n => document.addEventListener(n, e => {
+    if (document.activeElement !== code) e.preventDefault();
+  }));
+  document.addEventListener('mousedown', e => { if (e.button === 1) e.preventDefault(); });
+  document.addEventListener('keydown', e => {
+    const k = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && ['+','-','=','_','0'].includes(k)) e.preventDefault();
+    else if ((e.ctrlKey || e.metaKey) && ['a','c','x','s','u','p'].includes(k) && !inBox(e)) e.preventDefault();
+    else if (['pageup','pagedown','home','end'].includes(k) && !inBox(e)) e.preventDefault();
+    else if (k === ' ' && e.target.tagName !== 'BUTTON' && !inBox(e)) e.preventDefault();
+  });
+  window.addEventListener('scroll', () => window.scrollTo(0, 0));
+})();
+</script>
+<script>
+(function(){
+  const hero = document.querySelector('.hero');
+  const section = document.querySelector('.section');
+  const shape = document.querySelector('.seam polygon');
+  function joinBrown(){
+    const ratio = section.offsetHeight / hero.offsetHeight;
+    const top = 81.53, bottom = top - 14.545 * ratio;
+    shape.setAttribute('points', top+',0 100,0 100,100 '+bottom+',100');
+  }
+  joinBrown();
+  window.addEventListener('resize', joinBrown);
+  window.addEventListener('load', joinBrown);
+  if (document.fonts) document.fonts.ready.then(joinBrown);
+
+  const eventEnd = new Date('2027-01-08T23:59:59+05:30');
+  const pad = n => String(n).padStart(2,'0');
+
+  function tick(){
+    const ms = Math.max(0, eventEnd - Date.now());
+    document.getElementById('cd-d').textContent = pad(Math.floor(ms/86400000));
+    const h = Math.floor((ms%86400000)/3600000);
+    const m = Math.floor((ms%3600000)/60000);
+    const s = Math.floor((ms%60000)/1000);
+    document.getElementById('cd-h').textContent = pad(h);
+    document.getElementById('cd-m').textContent = pad(m);
+    document.getElementById('cd-s').textContent = pad(s);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  const btn = document.getElementById('claimBtn');
+  const input = document.getElementById('code');
+  const msg = document.getElementById('msg');
+  const replies = {
+    ok: 'Claimed! Reward will show up in-game next login.',
+    already: 'You have already claimed this reward.',
+    invalid: 'That code isn’t valid or has expired.',
+    full: 'This code has reached its limit.',
+    login: 'Please log in again.'
+  };
+  function show(text, ok){
+    msg.textContent = text;
+    msg.className = ok ? 'msg ok' : 'msg err';
+  }
+  btn.addEventListener('click', async function(){
+    if (btn.disabled) return;
+    const code = input.value.trim().toUpperCase();
+    if (Date.now() > eventEnd) return show('This event has ended.');
+    if (!code) return show('Enter a code first.');
+    if (!db) return show('Connection failed. Reload and try again.');
+    btn.disabled = true;
+    show('Checking…', true);
+    try {
+      const r = await db.rpc('adcity_claim', { p_code: code });
+      if (r.error) show('Could not claim right now. Try again.');
+      else show(replies[r.data] || 'Could not claim right now. Try again.', r.data === 'ok');
+    } catch (err) {
+      show('Network error. Try again.');
+    }
+    btn.disabled = false;
+  });
+  input.addEventListener('keydown', function(e){
+    if(e.key === 'Enter') btn.click();
+  });
+})();
+
+(function(){
+  const logoutBtn = document.getElementById('logoutBtn');
+  const leave = () => location.replace('index.html');
+  if (!db) return leave();
+
+  function check(){
+    db.auth.getSession().then(r => {
+      if (!r.data.session) return leave();
+      document.body.style.visibility = 'visible';
+    });
+  }
+  check();
+  window.addEventListener('pageshow', e => { if (e.persisted) check(); });
+  db.auth.onAuthStateChange(event => { if (event === 'SIGNED_OUT') leave(); });
+
+  logoutBtn.addEventListener('click', async function(){
+    logoutBtn.disabled = true;
+    logoutBtn.textContent = 'Logging out…';
+    const r = await db.auth.signOut({ scope: 'local' });
+    if (r.error) {
+      logoutBtn.disabled = false;
+      logoutBtn.textContent = 'Retry logout';
+      return;
+    }
+    leave();
+  });
+})();
+
+(function(){
+  const b = document.getElementById('logoutBtn');
+  b.addEventListener('pointerdown', e => {
+    const r = b.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5;
+    const y = (e.clientY - r.top) / r.height - .5;
+    b.style.setProperty('--ry', (x < 0 ? -28 : 28) + 'deg');
+    b.style.setProperty('--rx', (y < 0 ? 35 : -35) + 'deg');
+  });
+  b.addEventListener('click', () => b.classList.add('tilt'));
+  b.addEventListener('animationend', () => b.classList.remove('tilt'));
+})();
+</script>
+</body>
+</html>
