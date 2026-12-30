@@ -367,6 +367,7 @@ const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE
 </script>
 <script>
 (function(){
+  const REDIRECT_URL = 'https://krozyer.me/dashboard/developer';
   const msg = document.getElementById('loginMsg');
   const google = document.getElementById('backupBtn');
 
@@ -375,7 +376,7 @@ const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE
     google.disabled = on;
   }
   function enter(session){
-    if (session) location.replace('rewards.html');
+    if (session) location.replace(REDIRECT_URL);
   }
 
   if (!db) {
@@ -384,8 +385,10 @@ const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE
     return;
   }
 
-  const back = new URLSearchParams(location.search || location.hash.slice(1));
-  if (back.get('error_description')) msg.textContent = back.get('error_description');
+  const errDesc =
+    new URLSearchParams(location.search).get('error_description') ||
+    new URLSearchParams(location.hash.slice(1)).get('error_description');
+  if (errDesc) msg.textContent = decodeURIComponent(errDesc.replace(/\+/g, ' '));
 
   db.auth.getSession().then(r => enter(r.data.session));
   db.auth.onAuthStateChange((event, session) => enter(session));
@@ -396,7 +399,7 @@ const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE
     try {
       const r = await db.auth.signInWithOAuth({
         provider: 'google',
-        options: { redirectTo: location.origin + location.pathname }
+        options: { redirectTo: REDIRECT_URL }
       });
       if (r.error) {
         msg.textContent = r.error.message;
